@@ -44,11 +44,11 @@ fun WheelScreen(
     onPick: () -> Unit,
     onShare: () -> Unit
 ) {
-    // --- spin animation ---
+    // -spin animation
     // the wheel spins when we get a result
     val wheelAngle = remember { Animatable(0f) }
 
-    // --- loading spinner ---
+    // -loading spinner
     // true while the wheel is turning, so we can show the loading spinner
     var isSpinning by remember { mutableStateOf(false) }
 
@@ -64,7 +64,6 @@ fun WheelScreen(
                 val middleOfSlice = (index % 6) * slice + slice / 2f
                 val target = 360f * 3f + (270f - middleOfSlice)
                 wheelAngle.animateTo(target, animationSpec = tween(1600))
-
                 isSpinning = false
             }
         }
@@ -77,17 +76,11 @@ fun WheelScreen(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         TopBar("Spinner Wheel", onBack)
-
         Spacer(modifier = Modifier.height(18.dp))
-
         OptionChips(options)
-
         Spacer(modifier = Modifier.height(16.dp))
-
         Text("▼", color = Purple, fontSize = 18.sp)
-
         WheelDrawing(rotation = wheelAngle.value)
-
         Spacer(modifier = Modifier.height(16.dp))
 
         // while the wheel is turning, show a small loading spinner

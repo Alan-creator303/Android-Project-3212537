@@ -47,7 +47,7 @@ class DecisionActivity : ComponentActivity() {
     // the result is saved here so the buttons and the shake can change it
     private var result by mutableStateOf("")
 
-    // --- accelerometer ---
+    // -accelerometer
     // the sensor listener, same as the sensors tutorial
     private val sensorEventListener: SensorEventListener = object : SensorEventListener {
 
@@ -63,7 +63,7 @@ class DecisionActivity : ComponentActivity() {
 
                 if (force > 8f) {
                     val now = System.currentTimeMillis()
-                    // wait 1 second so one shake is not counted twice
+                    // wait 1 second after one shaking,so one shake is not counted twice
                     if (now - lastShakeTime > 1000) {
                         lastShakeTime = now
                         pickOption()
@@ -105,7 +105,7 @@ class DecisionActivity : ComponentActivity() {
     }
 
     private fun pickOption() {
-        // one decision per screen, shaking twice does nothing
+        // limit only one decision per screen, user cannot shake second time to change results
         if (options.isNotEmpty() && result.isEmpty()) {
             val picked = options.random()
             result = picked
@@ -132,7 +132,6 @@ class DecisionActivity : ComponentActivity() {
     }
 
     companion object {
-
         const val EXTRA_OPTIONS = "extra_options"
         const val EXTRA_START_PAGE = "extra_start_page"
     }

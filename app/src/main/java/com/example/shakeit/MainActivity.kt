@@ -50,8 +50,7 @@ class MainActivity : ComponentActivity() {
                                     customOptions = customOptions,
                                     customText = customText,
                                     onToggle = { option ->
-                                        selectedOptions = toggleOption(selectedOptions, option)
-                                    },
+                                        selectedOptions = toggleOption(selectedOptions, option) },
                                     onCustomTextChange = { customText = it },
                                     onAddCustom = {
                                         if (customText.isNotBlank()) {

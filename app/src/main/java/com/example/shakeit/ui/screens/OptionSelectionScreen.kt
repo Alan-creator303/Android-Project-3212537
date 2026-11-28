@@ -147,7 +147,7 @@ fun OptionCategory(
     Column(modifier = Modifier.padding(horizontal = 18.dp)) {
         Text(title, color = Ink, fontSize = 17.sp, fontWeight = FontWeight.Bold)
         Spacer(modifier = Modifier.height(10.dp))
-        // --- options grid ---
+        // options grid
         // chips wrap to the next line, nothing is hidden
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
