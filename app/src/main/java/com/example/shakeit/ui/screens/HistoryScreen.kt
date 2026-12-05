@@ -20,13 +20,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.shakeit.data.Decision
 import com.example.shakeit.ui.components.ScreenTopBar
 import com.example.shakeit.ui.theme.Ink
 import com.example.shakeit.ui.theme.Muted
 import com.example.shakeit.ui.theme.Purple
 
 @Composable
-fun HistoryScreen(decisions: List<String>, onBack: () -> Unit, onClear: () -> Unit) {
+fun HistoryScreen(decisions: List<Decision>, onBack: () -> Unit, onClear: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -65,7 +66,7 @@ fun HistoryScreen(decisions: List<String>, onBack: () -> Unit, onClear: () -> Un
                         )
                         Spacer(modifier = Modifier.width(12.dp))
                         Text(
-                            text = decision,
+                            text = decision.text,
                             color = Ink,
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold

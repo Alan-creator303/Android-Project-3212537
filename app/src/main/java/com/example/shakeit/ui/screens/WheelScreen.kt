@@ -28,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.shakeit.logic.DecisionMaker
 import com.example.shakeit.ui.components.DecisionResult
 import com.example.shakeit.ui.components.OptionChips
 import com.example.shakeit.ui.components.ShareButton
@@ -58,12 +59,8 @@ fun WheelScreen(
             if (index >= 0) {
                 isSpinning = true
 
-                val slice = 360f / 6f
-                // the pointer is at the top, that is 270 degrees
-                // so turn the wheel until the middle of our slice is there
-                val middleOfSlice = (index % 6) * slice + slice / 2f
-                val target = 360f * 3f + (270f - middleOfSlice)
-                wheelAngle.animateTo(target, animationSpec = tween(1600))
+                // the angle comes from DecisionMaker
+                wheelAngle.animateTo(DecisionMaker.wheelAngleFor(index), animationSpec = tween(1600))
                 isSpinning = false
             }
         }

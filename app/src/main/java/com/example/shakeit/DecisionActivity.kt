@@ -27,6 +27,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import com.example.shakeit.data.HistoryStore
+import com.example.shakeit.logic.DecisionMaker
 import com.example.shakeit.ui.screens.CoinScreen
 import com.example.shakeit.ui.screens.DiceScreen
 import com.example.shakeit.ui.screens.SlotScreen
@@ -107,7 +108,7 @@ class DecisionActivity : ComponentActivity() {
     private fun pickOption() {
         // limit only one decision per screen, user cannot shake second time to change results
         if (options.isNotEmpty() && result.isEmpty()) {
-            val picked = options.random()
+            val picked = DecisionMaker.pick(options)
             result = picked
             HistoryStore.add(picked)
         }

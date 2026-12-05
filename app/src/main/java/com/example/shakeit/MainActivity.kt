@@ -90,6 +90,7 @@ class MainActivity : ComponentActivity() {
                                     onClear = { HistoryStore.clear() }
                                 )
 
+
                                 else -> StartScreen(
                                     onStart = { screen = "options" },
                                     onHistory = { screen = "history" }
