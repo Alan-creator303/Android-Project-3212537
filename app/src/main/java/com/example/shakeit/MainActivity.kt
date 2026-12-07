@@ -29,6 +29,9 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        // open the database once, so the history is there after a restart
+        HistoryStore.start(this)
+
         setContent {
             ShakeItTheme {
                 val context = LocalContext.current

@@ -28,10 +28,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import com.example.shakeit.data.HistoryStore
 import com.example.shakeit.logic.DecisionMaker
-import com.example.shakeit.ui.screens.CoinScreen
-import com.example.shakeit.ui.screens.DiceScreen
-import com.example.shakeit.ui.screens.SlotScreen
-import com.example.shakeit.ui.screens.WheelScreen
+import com.example.shakeit.ui.screens.CoinFace
+import com.example.shakeit.ui.screens.DecisionScreen
+import com.example.shakeit.ui.screens.DiceFace
+import com.example.shakeit.ui.screens.SlotFace
+import com.example.shakeit.ui.screens.WheelFace
 import com.example.shakeit.ui.theme.Page
 import com.example.shakeit.ui.theme.ShakeItTheme
 import kotlin.math.sqrt
@@ -180,36 +181,48 @@ private fun DecisionScreens(
     Scaffold(containerColor = Page) { innerPadding ->
         Box(modifier = Modifier.padding(innerPadding)) {
             when (startPage) {
-                0 -> CoinScreen(
-                    options = options,
+                0 -> DecisionScreen(
+                    title = "Coin Flip",
                     result = result,
+                    emoji = "🪙",
+                    buttonText = "Flip",
                     onBack = onBack,
                     onPick = onPick,
-                    onShare = { showShareDialog = true }
+                    onShare = { showShareDialog = true },
+                    middle = { CoinFace(options, result) }
                 )
 
-                1 -> DiceScreen(
-                    options = options,
+                1 -> DecisionScreen(
+                    title = "Dice Roll",
                     result = result,
+                    emoji = "🎲",
+                    buttonText = "Roll",
                     onBack = onBack,
                     onPick = onPick,
-                    onShare = { showShareDialog = true }
+                    onShare = { showShareDialog = true },
+                    middle = { DiceFace(options, result) }
                 )
 
-                2 -> WheelScreen(
-                    options = options,
+                2 -> DecisionScreen(
+                    title = "Spinner Wheel",
                     result = result,
+                    emoji = "🎡",
+                    buttonText = "Spin",
                     onBack = onBack,
                     onPick = onPick,
-                    onShare = { showShareDialog = true }
+                    onShare = { showShareDialog = true },
+                    middle = { WheelFace(options, result) }
                 )
 
-                else -> SlotScreen(
-                    options = options,
+                else -> DecisionScreen(
+                    title = "Slot Machine",
                     result = result,
+                    emoji = "🎰",
+                    buttonText = "Go",
                     onBack = onBack,
                     onPick = onPick,
-                    onShare = { showShareDialog = true }
+                    onShare = { showShareDialog = true },
+                    middle = { SlotFace(options, result) }
                 )
             }
         }
