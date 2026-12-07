@@ -18,6 +18,7 @@ import androidx.compose.ui.unit.sp
 import com.example.shakeit.ui.theme.Ink
 
 @Composable
+// one reel of the slot machine, the text can move up and down
 fun SlotReel(text: String, offsetY: Float = 0f, modifier: Modifier = Modifier) {
     Box(
         modifier = modifier

@@ -18,6 +18,7 @@ import com.example.shakeit.ui.theme.Ink
 import com.example.shakeit.ui.theme.Purple
 
 @Composable
+// title bar with the back arrow on the left
 fun TopBar(title: String, onBack: () -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth(),

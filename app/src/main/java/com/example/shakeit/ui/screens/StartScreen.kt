@@ -26,6 +26,7 @@ import com.example.shakeit.ui.theme.Purple
 import com.example.shakeit.ui.theme.ShakeItTheme
 
 @Composable
+// the first screen: name, dice picture and the two buttons
 fun StartScreen(onStart: () -> Unit, onHistory: () -> Unit) {
     Column(
         modifier = Modifier

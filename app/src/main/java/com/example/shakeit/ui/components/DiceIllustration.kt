@@ -15,6 +15,7 @@ import androidx.compose.ui.unit.sp
 import com.example.shakeit.ui.theme.PurpleSoftest
 
 @Composable
+// the big dice picture on the first screen
 fun DiceIllustration() {
     Box(
         modifier = Modifier

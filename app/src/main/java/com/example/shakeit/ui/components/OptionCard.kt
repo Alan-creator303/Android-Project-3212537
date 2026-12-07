@@ -18,6 +18,7 @@ import com.example.shakeit.ui.theme.Ink
 import com.example.shakeit.ui.theme.Line
 
 @Composable
+// the big card we use on the coin screen
 fun OptionCard(text: String, modifier: Modifier = Modifier) {
     Column(
         modifier = modifier

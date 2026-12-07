@@ -16,6 +16,7 @@ import com.example.shakeit.ui.theme.DisabledText
 import com.example.shakeit.ui.theme.Purple
 
 @Composable
+// white share button, it only works when we have a result
 fun ShareButton(onShare: () -> Unit, enabled: Boolean) {
     Button(
         onClick = onShare,

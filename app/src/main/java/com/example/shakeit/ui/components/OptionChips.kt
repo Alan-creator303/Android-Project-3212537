@@ -18,6 +18,7 @@ import com.example.shakeit.ui.theme.Ink
 import com.example.shakeit.ui.theme.Line
 
 @Composable
+// small chips with the options, scrolling sideways
 fun OptionChips(options: List<String>) {
     LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         items(options) { option ->

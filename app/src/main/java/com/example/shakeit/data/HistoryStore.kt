@@ -1,18 +1,33 @@
 package com.example.shakeit.data
 
+import android.content.Context
 import androidx.compose.runtime.mutableStateOf
 
-// we keep the decisions in a list for now, the database comes in milestone 3
+// the history is kept in the database and mirrored in a state list for the screens
 object HistoryStore {
+
+    private var database: DecisionDatabase? = null
 
     var items = mutableStateOf(listOf<Decision>())
 
+    // called once when the app starts
+    fun start(context: Context) {
+        database = DecisionDatabase(context.applicationContext)
+        load()
+    }
+
     fun add(text: String) {
-        val decision = Decision(text, System.currentTimeMillis())
-        items.value = items.value + decision
+        database?.insert(text, System.currentTimeMillis())
+        load()
     }
 
     fun clear() {
-        items.value = emptyList()
+        database?.deleteAll()
+        load()
+    }
+
+    // read the whole table again, newest first
+    private fun load() {
+        items.value = database?.all() ?: emptyList()
     }
 }

@@ -25,10 +25,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.shakeit.data.OptionCatalog
 import com.example.shakeit.ui.components.OptionChip
 import com.example.shakeit.ui.components.ScreenTopBar
 import com.example.shakeit.ui.theme.DisabledPurple
 import com.example.shakeit.ui.theme.Ink
+import com.example.shakeit.ui.theme.Muted
 import com.example.shakeit.ui.theme.Purple
 import com.example.shakeit.ui.theme.ShakeItTheme
 
@@ -54,38 +56,7 @@ fun OptionSelectionScreen(
             modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            item {
-                OptionCategory(
-                    title = "Sports",
-                    options = listOf(
-                        "🏃 Running", "🏀 Basketball", "⚽ Soccer", "🏋️ Fitness",
-                        "🏊 Swimming", "🏸 Badminton", "🚴 Cycling", "🎾 Tennis", "🏓 Table Tennis"
-                    ),
-                    selectedOptions = selectedOptions,
-                    onToggle = onToggle
-                )
-            }
-            item {
-                OptionCategory(
-                    title = "Food",
-                    options = listOf(
-                        "🍔 Burger", "🍟 Fries", "🥩 Steak", "🥤 Cola",
-                        "🥪 Sandwich", "🍕 Pizza", "🍜 Noodles", "🧃 Juice"
-                    ),
-                    selectedOptions = selectedOptions,
-                    onToggle = onToggle
-                )
-            }
-            item {
-                OptionCategory(
-                    title = "Daily Tasks",
-                    options = listOf(
-                        "📚 Homework", "📖 Reading", "🎉 Party", "🛌 Rest"
-                    ),
-                    selectedOptions = selectedOptions,
-                    onToggle = onToggle
-                )
-            }
+            // custom goes first, otherwise it is hidden under all the options
             item {
                 CustomOptionSection(
                     customOptions = customOptions,
@@ -95,6 +66,17 @@ fun OptionSelectionScreen(
                     onCustomTextChange = onCustomTextChange,
                     onAddCustom = onAddCustom
                 )
+            }
+            // the categories come from OptionCatalog
+            OptionCatalog.categories.forEach { (title, options) ->
+                item {
+                    OptionCategory(
+                        title = title,
+                        options = options,
+                        selectedOptions = selectedOptions,
+                        onToggle = onToggle
+                    )
+                }
             }
         }
 
@@ -106,10 +88,16 @@ fun OptionSelectionScreen(
             ) {
                 Text(
                     text = "Selected: ${selectedOptions.size}",
-                    modifier = Modifier.padding(bottom = 10.dp),
                     color = Ink,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold
+                )
+                // tell the user how to remove an option
+                Text(
+                    text = "Tap a purple chip again to remove it",
+                    modifier = Modifier.padding(top = 2.dp, bottom = 10.dp),
+                    color = Muted,
+                    fontSize = 11.sp
                 )
 
 

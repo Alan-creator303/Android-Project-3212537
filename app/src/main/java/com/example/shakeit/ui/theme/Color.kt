@@ -2,6 +2,7 @@ package com.example.shakeit.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
+// all the colours of the app, the theme uses these
 val Purple = Color(0xFF8B5CF6)
 val SoftPurple = Color(0xFFF3EEFE)
 val PurpleSoftest = Color(0xFFEFE8FF)
@@ -12,10 +13,12 @@ val Page = Color(0xFFF8F6FC)
 val Line = Color(0xFFE5E1EB)
 val DisabledText = Color(0xFFB9B3C6)
 
+// the coin and the slot machine
 val CoinGold = Color(0xFFFFC94D)
-val SlotBlack = Color(0xFF1F2937)
-val SlotRed = Color(0xFFEF4444)
+val SlotBackground = Color(0xFF8B5CF6)
+val SlotLine = Color(0xFFEFE8FF)
 
+// the six slices of the wheel
 val WheelPurple = Color(0xFF8B5CF6)
 val WheelPink = Color(0xFFF472B6)
 val WheelGreen = Color(0xFF34D399)
