@@ -1,6 +1,7 @@
 package com.example.shakeit.ui.screens
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -36,7 +37,12 @@ import java.util.Date
 import java.util.Locale
 
 @Composable
-fun HistoryScreen(decisions: List<Decision>, onBack: () -> Unit, onClear: () -> Unit) {
+fun HistoryScreen(
+    decisions: List<Decision>,
+    onBack: () -> Unit,
+    onClear: () -> Unit,
+    onDelete: (Long) -> Unit
+) {
     val dateFormat = remember { SimpleDateFormat("dd/MM HH:mm", Locale.getDefault()) }
 
     Column(
@@ -70,7 +76,9 @@ fun HistoryScreen(decisions: List<Decision>, onBack: () -> Unit, onClear: () -> 
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     items(decisions) { decision ->
-                        DecisionCard(decision, dateFormat.format(Date(decision.time)))
+                        DecisionCard(decision, dateFormat.format(Date(decision.time))) { id ->
+                            onDelete(id)
+                        }
                     }
                 }
             }
@@ -105,7 +113,7 @@ private fun SummaryBar(decisions: List<Decision>) {
 }
 
 @Composable
-private fun DecisionCard(decision: Decision, time: String) {
+private fun DecisionCard(decision: Decision, time: String, onDelete: (Long) -> Unit) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
@@ -136,6 +144,16 @@ private fun DecisionCard(decision: Decision, time: String) {
                     fontSize = 11.sp
                 )
             }
+            Spacer(modifier = Modifier.weight(1f))
+            // remove this one decision
+            Text(
+                text = "✕",
+                modifier = Modifier
+                    .clickable { onDelete(decision.id) }
+                    .padding(8.dp),
+                color = Muted,
+                fontSize = 16.sp
+            )
         }
     }
 }

@@ -90,7 +90,8 @@ class MainActivity : ComponentActivity() {
                                 "history" -> HistoryScreen(
                                     decisions = HistoryStore.items.value,
                                     onBack = { screen = "start" },
-                                    onClear = { HistoryStore.clear() }
+                                    onClear = { HistoryStore.clear() },
+                                    onDelete = { id -> HistoryStore.delete(id) }
                                 )
 
 

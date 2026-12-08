@@ -54,6 +54,11 @@ class DecisionDatabase(context: Context) :
         writableDatabase.delete(TABLE, null, null)
     }
 
+    // remove one row, we find it with its id
+    fun delete(id: Long) {
+        writableDatabase.delete(TABLE, "id = ?", arrayOf(id.toString()))
+    }
+
     companion object {
         private const val NAME = "shakeit.db"
         private const val VERSION = 1

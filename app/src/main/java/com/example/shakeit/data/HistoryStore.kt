@@ -26,6 +26,12 @@ object HistoryStore {
         load()
     }
 
+    // remove just one decision from the history
+    fun delete(id: Long) {
+        database?.delete(id)
+        load()
+    }
+
     // read the whole table again, newest first
     private fun load() {
         items.value = database?.all() ?: emptyList()
