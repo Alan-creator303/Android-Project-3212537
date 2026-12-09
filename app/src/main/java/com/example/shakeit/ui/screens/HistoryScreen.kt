@@ -75,7 +75,7 @@ fun HistoryScreen(
                         .padding(horizontal = 20.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    items(decisions) { decision ->
+                    items(decisions, key = { it.id }) { decision ->
                         DecisionCard(decision, dateFormat.format(Date(decision.time))) { id ->
                             onDelete(id)
                         }
@@ -88,7 +88,10 @@ fun HistoryScreen(
 
 @Composable
 private fun SummaryBar(decisions: List<Decision>) {
-    val mostPicked = decisions.groupingBy { it.text }.eachCount().maxByOrNull { it.value }
+    // remember: only count again when the list changes, not on every redraw
+    val mostPicked = remember(decisions) {
+        decisions.groupingBy { it.text }.eachCount().maxByOrNull { it.value }
+    }
 
     Column(modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp)) {
         Text(

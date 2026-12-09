@@ -17,8 +17,11 @@ object HistoryStore {
     }
 
     fun add(text: String) {
-        database?.insert(text, System.currentTimeMillis())
-        load()
+        val time = System.currentTimeMillis()
+        // insert returns the new id, so we can put the row in the list without
+        // reading the whole table again
+        val id = database?.insert(text, time) ?: 0
+        items.value = listOf(Decision(text, time, id)) + items.value
     }
 
     fun clear() {

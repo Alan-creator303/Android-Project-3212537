@@ -23,12 +23,12 @@ class DecisionDatabase(context: Context) :
         onCreate(db)
     }
 
-    // save one decision
-    fun insert(text: String, time: Long) {
+    // save one decision and give back its new id
+    fun insert(text: String, time: Long): Long {
         val values = ContentValues()
         values.put("text", text)
         values.put("time", time)
-        writableDatabase.insert(TABLE, null, values)
+        return writableDatabase.insert(TABLE, null, values)
     }
 
     // read all decisions, newest first
