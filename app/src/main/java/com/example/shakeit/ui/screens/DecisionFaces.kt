@@ -49,6 +49,15 @@ import com.example.shakeit.ui.theme.SlotLine
 // the middle part of the coin screen
 @Composable
 fun CoinFace(options: List<String>, result: String) {
+    // the coin turns when we get a result
+    val coinAngle = remember { Animatable(0f) }
+
+    LaunchedEffect(result) {
+        if (result.isNotEmpty()) {
+            coinAngle.animateTo(coinAngle.value + 720f, animationSpec = tween(800))
+        }
+    }
+
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -65,7 +74,8 @@ fun CoinFace(options: List<String>, result: String) {
             modifier = Modifier
                 .size(170.dp)
                 .background(CoinGold, CircleShape)
-                .border(6.dp, Color.White, CircleShape),
+                .border(6.dp, Color.White, CircleShape)
+                .rotate(coinAngle.value),
             contentAlignment = Alignment.Center
         ) {
             Text(
